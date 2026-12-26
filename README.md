@@ -82,7 +82,7 @@ ssh -p 2222 root@<IP-колонки> "grep -E 'плагины' /tmp/jarvisd/jarv
 | `speed` | `1.0` | Скорость речи (0.5–2.0) |
 
 В профиле колонки выберите «Свой пайплайн (STT → LLM → TTS)»: STT и TTS — этот плагин,
-LLM — например [jarvis-plugin-ollama-llm](https://github.com/<ваш-логин>/jarvis-plugin-ollama-llm).
+LLM — например [jarvis-plugin-ollama-llm](https://github.com/VidayRU/jarvis-plugin-ollama-llm).
 
 Кнопка проверки в панели плагина (`/health` + короткий живой синтез) — первый инструмент
 диагностики: «Сервис доступен, но озвучка не удалась» = мост жив, TTS отваливается.
