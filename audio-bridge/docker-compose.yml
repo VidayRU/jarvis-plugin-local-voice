@@ -1,0 +1,23 @@
+services:
+  audio-bridge:
+    image: v3rt3p-quasistreaming-gigam:latest
+    restart: unless-stopped
+    environment:
+      GIGAAM_DOWNLOAD_ROOT: /app/.cache/gigaam
+      GIGAAM_MODEL_NAME: v3_e2e_rnnt
+      TTS_URL: http://supertonic-tts:9150
+      DEFAULT_VOICE: F1
+    entrypoint: ["python", "/bridge/bridge.py"]
+    volumes:
+      - ./bridge.py:/bridge/bridge.py:ro
+      - ./gigam-cache:/app/.cache/gigaam:ro
+    ports:
+      - "8095:8095"
+    networks:
+      - default
+      - v3rt3p_default
+
+networks:
+  v3rt3p_default:
+    external: true
+    name: v3rt3p_default

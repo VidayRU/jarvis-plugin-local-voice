@@ -1,0 +1,45 @@
+{
+  "id": "local-voice",
+  "name": "Локальный голос (STT + TTS)",
+  "version": "1.0.0",
+  "description": "Распознавание речи и озвучка на своём сервере: GigaAM для слуха, Supertonic для голоса. Полностью локально, без облаков и ключей.",
+  "author": "hackalice",
+  "kind": "lua",
+  "main": "main.lua",
+  "api": 1,
+  "category": "assistant",
+  "icon": "mic",
+  "provides": ["stt", "tts"],
+  "permissions": ["network"],
+  "network_allow": ["192.168.0.0/16"],
+  "min_core": "0.11.0",
+  "settings": [
+    {
+      "key": "server_url",
+      "label": "Адрес аудио-моста",
+      "type": "text",
+      "hint": "Базовый URL сервиса audio-bridge, например http://192.168.0.106:8095",
+      "default": "http://192.168.0.106:8095",
+      "required": true
+    },
+    {
+      "key": "voice",
+      "label": "Голос озвучки",
+      "type": "text",
+      "hint": "Supertonic: M1–M5 (мужские) или F1–F5 (женские)",
+      "default": "F1",
+      "required": false
+    },
+    {
+      "key": "speed",
+      "label": "Скорость речи",
+      "type": "number",
+      "hint": "От 0.5 до 2.0, единица — обычная скорость",
+      "default": 1.0,
+      "required": false
+    }
+  ],
+  "actions": [
+    { "id": "test", "label": "Проверить голосовой сервер" }
+  ]
+}
